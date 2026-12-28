@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Session 与 Claude Session Key：能做什么、怎么撤销 | 星桥订阅指南</title>
+<meta name="description" content="ChatGPT 代充为什么要 Session？Claude Session Key 和密码、API Key、一次性验证码有什么区别？讲清凭证边界，以及开通完成后怎样自己让它失效。">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/session-safety.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="星桥订阅 · ChatGPT / Claude 国内订阅指南">
+<meta property="og:title" content="ChatGPT Session 与 Claude Session Key：能做什么、怎么撤销 | 星桥订阅指南">
+<meta property="og:description" content="ChatGPT 代充为什么要 Session？Claude Session Key 和密码、API Key、一次性验证码有什么区别？讲清凭证边界，以及开通完成后怎样自己让它失效。">
+<meta property="og:url" content="https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/session-safety.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ChatGPT Session 与 Claude Session Key：能做什么、怎么撤销 | 星桥订阅指南">
+<meta name="twitter:description" content="ChatGPT 代充为什么要 Session？Claude Session Key 和密码、API Key、一次性验证码有什么区别？讲清凭证边界，以及开通完成后怎样自己让它失效。">
+
+<style>
+:root{--ink:#172033;--muted:#5b6678;--rule:#e1e6ee;--soft:#f6f8fb;--accent:#1f5bd8;--accent-soft:#edf3ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header.top{border-bottom:1px solid var(--rule);background:#fff}
+header.top .in,footer .in{width:min(calc(100% - 32px),1040px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+.brand{font-weight:800;color:var(--ink);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:15px}
+main{width:min(calc(100% - 32px),860px);margin:0 auto;padding:36px 0 64px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.45rem;margin:2.2em 0 .6em;padding-top:.3em;border-top:1px solid var(--rule)}
+h3{font-size:1.15rem;margin:1.6em 0 .5em}
+a{color:var(--accent)}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--accent-soft);color:#2c3a55}
+blockquote p{margin:.35em 0}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;font-size:15px;margin:1em 0}
+th,td{border:1px solid var(--rule);padding:9px 12px;text-align:left;vertical-align:top;min-width:110px}
+th{background:var(--soft)}
+code{background:var(--soft);padding:.1em .35em;border-radius:4px;font-size:.92em}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700;margin:6px 8px 6px 0}
+.cta.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+footer .in{display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./">ChatGPT / Claude 国内订阅指南</a><nav><a href="./">指南首页</a><a href="session-safety.html">凭证安全</a><a href="https://github.com/0xErnest/chatgpt-claude-cn-subscription-guide">GitHub 仓库</a><a href="https://xingqiaosub.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">星桥订阅官网</a></nav></div></header>
+<main>
+<h1 id="用-session-开通-chatgpt用-session-key-开通-claude凭证能做什么多久失效完成后怎么撤销">用 Session 开通 ChatGPT、用 Session Key 开通 Claude：凭证能做什么、多久失效、完成后怎么撤销</h1>
+<blockquote>
+<p>最后核实时间：<strong>2026-12-28</strong>。OpenAI 的设置入口和说明可能变化，操作前以 <a href="https://help.openai.com/en/articles/20001257-managing-active-sessions-in-chatgpt">OpenAI 帮助中心</a> 为准。文末有利益相关披露。</p>
+</blockquote>
+<h2 id="先说结论">先说结论</h2>
+<ul>
+<li><strong>Session 不是密码，但它就是你的登录状态。</strong> 拿到它的人，在它失效前可以像你一样使用这个账号。说「交 Session 比交密码安全」不完整，准确的说法是：Session 不暴露你的密码，而且你可以随时自己让它失效。</li>
+<li><strong>Claude Session Key 是登录凭证，不是 API Key，也不是一次性验证码。</strong> 提交后不会自动失效，开通完成后可以在 Claude 的账号设置里撤销相关登录会话。</li>
+<li><strong>开通完成后，自己让凭证失效。</strong> ChatGPT 在「设置 → 安全 → 活跃会话」里选「退出所有会话」，交出去的 Session 随之失效。OpenAI 说明最长需要 30 分钟。这一步不依赖任何平台的承诺，是你自己能做的。</li>
+<li><strong>不要在开通完成前退出登录</strong>，否则开通会中断。</li>
+</ul>
+<h2 id="session-是什么">Session 是什么</h2>
+<p>登录 chatgpt.com 后，打开 <code>https://chatgpt.com/api/auth/session</code>，页面会显示一段 JSON，里面有你的账号信息和访问凭据（<code>accessToken</code> 等）。平台让你复制的就是这一段。页面顶部 ChatGPT 会提示「不要分享」，因为它和登录状态等价。</p>
+<p>它和密码的区别：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>密码</th>
+<th>Session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交出去后对方能做什么</td>
+<td>登录账号，可能改密码、改邮箱、绑定新登录方式</td>
+<td>在失效前以你的身份使用账号</td>
+</tr>
+<tr>
+<td>是否暴露你在别处重复使用的密码</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>怎么收回</td>
+<td>只能改密码（用 Google / Apple 登录的账号还要看对应平台）</td>
+<td>退出所有会话，或等它自然过期</td>
+</tr>
+<tr>
+<td>会不会自动失效</td>
+<td>不会</td>
+<td>会，随 ChatGPT 登录状态到期，时长由 OpenAI 决定</td>
+</tr>
+</tbody>
+</table>
+<h2 id="claude-session-key-是什么">Claude Session Key 是什么</h2>
+<p>Claude Session Key 用于授权平台登录你本人的 Claude 账号并处理订阅订单。星桥的获取方式：在电脑端 Chrome 登录本人的 Claude 账号，按页面指引安装插件，点「Copy SK」，粘贴到充值信息页并确认授权，同时填写充值邮箱。不需要密码，也不需要一次性验证码。</p>
+<p>它可用于访问聊天等账号信息，只用于处理本订单。请勿公开分享。</p>
+<h2 id="提交凭证之前先问平台这几件事">提交凭证之前，先问平台这几件事</h2>
+<ol>
+<li><strong>凭证用来做什么？</strong> 正常答案只有两件：查账号当前的订阅状态，完成这一笔开通。</li>
+<li><strong>会不会保存？保存在哪、多久？</strong> 让平台写清楚，而不是一句「安全」。</li>
+<li><strong>开通到谁的账号？</strong> 应该是你自己的账号，而不是别人注册好的账号或多人共用的账号。</li>
+<li><strong>失败怎么退款？</strong> 有没有订单号、退款条款写在哪里。</li>
+</ol>
+<p>这些问题的答案你无法从技术上核实，所以最后一道保险始终是下面这一步。</p>
+<h2 id="开通完成后怎么让凭证失效">开通完成后，怎么让凭证失效</h2>
+<p>ChatGPT：</p>
+<ol>
+<li>确认开通成功：在 ChatGPT 左下角或设置里看到新套餐已生效。</li>
+<li>用浏览器登录 chatgpt.com，进入「设置 → 安全 → 活跃会话」（Settings → Security → Active sessions）。</li>
+<li>找到「退出所有会话」（Log out of all sessions），点「全部退出」，在确认框选择「退出所有设备」。</li>
+<li>所有设备都会退出，包括当前这台，重新登录即可。订阅和聊天记录不受影响。</li>
+</ol>
+<p>OpenAI 说明这一操作最长可能需要 30 分钟生效（来源：<a href="https://help.openai.com/en/articles/20001257-managing-active-sessions-in-chatgpt">Managing active sessions in ChatGPT</a>）。如果在「活跃会话」里看到不认识的设备或地点，也可以单独退出那一条。</p>
+<p>Claude：开通完成后，在 Claude 的账号设置里撤销相关登录会话。</p>
+<h2 id="常见误区">常见误区</h2>
+<ul>
+<li><strong>「不要密码就安全」</strong>：不要密码只说明你的密码没泄露，不说明账号访问权限没交出去。</li>
+<li><strong>「改密码就能让 Session 失效」</strong>：不一定，尤其是用 Google 或 Apple 登录的账号。让所有登录状态失效，用「退出所有会话」更直接。</li>
+<li><strong>「越便宜越好」</strong>：价格明显低于官方折算价的，常见原因是来路不明的支付卡，订阅之后可能被撤销。</li>
+</ul>
+<h2 id="利益相关披露">利益相关披露</h2>
+<p>本仓库由 <a href="https://xingqiaosub.com/support/security?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">星桥订阅（xingqiaosub.com）</a> 维护。星桥的 ChatGPT 订单使用 Session，Claude 订单使用 Claude Session Key，都在付款前由你提交并校验。星桥的公开说明是：Session 用于核对订阅和办理本次订单；自动充值所需凭证会限时加密保存，订单记录和网站日志均不写入凭证明文；不会用它修改密码、邮箱或登录方式，也不查看聊天记录。以上是平台自述，你无法从外部核实，所以本文建议对任何平台（包括星桥）都在开通完成后自己让凭证失效。</p>
+</main>
+<footer><div class="in"><p>本页由星桥订阅（xingqiaosub.com）维护，含利益相关。星桥订阅与 OpenAI、Anthropic 没有隶属或合作关系。价格与规则以 <a href="https://xingqiaosub.com/pricing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">官网价格页</a> 为准。最后核实：2026-12-28。</p></div></footer>
+</body>
+</html>

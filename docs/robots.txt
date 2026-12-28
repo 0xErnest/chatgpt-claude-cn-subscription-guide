@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/sitemap.xml

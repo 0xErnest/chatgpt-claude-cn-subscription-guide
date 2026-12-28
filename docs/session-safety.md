@@ -1,43 +1,54 @@
-# 用 Session 代充 ChatGPT：它能做什么、多久失效、充完怎么撤销
+# 用 Session 开通 ChatGPT、用 Session Key 开通 Claude：凭证能做什么、多久失效、完成后怎么撤销
 
-> 最后核实时间：**2026-10-18**。OpenAI 的设置入口和说明可能变化，操作前以 [OpenAI 帮助中心](https://help.openai.com/en/articles/20001257-managing-active-sessions-in-chatgpt) 为准。文末有利益相关披露。
+> 最后核实时间：**2026-12-28**。OpenAI 的设置入口和说明可能变化，操作前以 [OpenAI 帮助中心](https://help.openai.com/en/articles/20001257-managing-active-sessions-in-chatgpt) 为准。文末有利益相关披露。
 
 ## 先说结论
 
 - **Session 不是密码，但它就是你的登录状态。** 拿到它的人，在它失效前可以像你一样使用这个账号。说「交 Session 比交密码安全」不完整，准确的说法是：Session 不暴露你的密码，而且你可以随时自己让它失效。
-- **充值完成后，自己退出所有会话。** 在 ChatGPT「设置 → 安全 → 活跃会话」里选「退出所有会话」，交出去的 Session 随之失效。OpenAI 说明最长需要 30 分钟。这一步不依赖任何平台的承诺，是你自己能做的。
-- **不要在充值完成前退出**，否则充值会中断。
+- **Claude Session Key 是登录凭证，不是 API Key，也不是一次性验证码。** 提交后不会自动失效，开通完成后可以在 Claude 的账号设置里撤销相关登录会话。
+- **开通完成后，自己让凭证失效。** ChatGPT 在「设置 → 安全 → 活跃会话」里选「退出所有会话」，交出去的 Session 随之失效。OpenAI 说明最长需要 30 分钟。这一步不依赖任何平台的承诺，是你自己能做的。
+- **不要在开通完成前退出登录**，否则开通会中断。
 
 ## Session 是什么
 
-登录 chatgpt.com 后，打开 `https://chatgpt.com/api/auth/session`，页面会显示一段 JSON，里面有你的账号信息和访问凭据（`accessToken` 等）。代充平台让你复制的就是这一段。页面顶部 ChatGPT 会提示「不要分享」，因为它和登录状态等价。
+登录 chatgpt.com 后，打开 `https://chatgpt.com/api/auth/session`，页面会显示一段 JSON，里面有你的账号信息和访问凭据（`accessToken` 等）。平台让你复制的就是这一段。页面顶部 ChatGPT 会提示「不要分享」，因为它和登录状态等价。
 
 它和密码的区别：
 
 | | 密码 | Session |
 |---|---|---|
 | 交出去后对方能做什么 | 登录账号，可能改密码、改邮箱、绑定新登录方式 | 在失效前以你的身份使用账号 |
-| 是否暴露你在别处复用的密码 | 是 | 否 |
+| 是否暴露你在别处重复使用的密码 | 是 | 否 |
 | 怎么收回 | 只能改密码（用 Google / Apple 登录的账号还要看对应平台） | 退出所有会话，或等它自然过期 |
 | 会不会自动失效 | 不会 | 会，随 ChatGPT 登录状态到期，时长由 OpenAI 决定 |
 
-## 交 Session 之前，先问平台这几件事
+## Claude Session Key 是什么
 
-1. **Session 用来做什么？** 正常答案只有两件：查账号当前的订阅状态，完成这一笔充值。
+Claude Session Key 用于授权平台登录你本人的 Claude 账号并处理订阅订单。星桥的获取方式：在电脑端 Chrome 登录本人的 Claude 账号，按页面指引安装插件，点「Copy SK」，粘贴到充值信息页并确认授权，同时填写充值邮箱。不需要密码，也不需要一次性验证码。
+
+它可用于访问聊天等账号信息，只用于处理本订单。请勿公开分享。
+
+## 提交凭证之前，先问平台这几件事
+
+1. **凭证用来做什么？** 正常答案只有两件：查账号当前的订阅状态，完成这一笔开通。
 2. **会不会保存？保存在哪、多久？** 让平台写清楚，而不是一句「安全」。
-3. **充到谁的账号？** 应该是你自己的账号，不是成品号或共享号。
+3. **开通到谁的账号？** 应该是你自己的账号，而不是别人注册好的账号或多人共用的账号。
 4. **失败怎么退款？** 有没有订单号、退款条款写在哪里。
 
 这些问题的答案你无法从技术上核实，所以最后一道保险始终是下面这一步。
 
-## 充值完成后，怎么让 Session 失效
+## 开通完成后，怎么让凭证失效
 
-1. 确认充值成功：在 ChatGPT 左下角或设置里看到新套餐已生效。
+ChatGPT：
+
+1. 确认开通成功：在 ChatGPT 左下角或设置里看到新套餐已生效。
 2. 用浏览器登录 chatgpt.com，进入「设置 → 安全 → 活跃会话」（Settings → Security → Active sessions）。
 3. 找到「退出所有会话」（Log out of all sessions），点「全部退出」，在确认框选择「退出所有设备」。
 4. 所有设备都会退出，包括当前这台，重新登录即可。订阅和聊天记录不受影响。
 
 OpenAI 说明这一操作最长可能需要 30 分钟生效（来源：[Managing active sessions in ChatGPT](https://help.openai.com/en/articles/20001257-managing-active-sessions-in-chatgpt)）。如果在「活跃会话」里看到不认识的设备或地点，也可以单独退出那一条。
+
+Claude：开通完成后，在 Claude 的账号设置里撤销相关登录会话。
 
 ## 常见误区
 
@@ -47,4 +58,4 @@ OpenAI 说明这一操作最长可能需要 30 分钟生效（来源：[Managing
 
 ## 利益相关披露
 
-本仓库由代充平台 [星桥订阅（xingqiaosub.com）](https://xingqiaosub.com/support/security) 维护。星桥的 ChatGPT 订单使用 Session 方式，它的公开说明是：Session 只用于查询订阅状态和完成本次充值，不写入订单记录和网站日志，不用于修改密码、邮箱或登录方式，不读取聊天记录。以上是平台自述，你无法从外部核实，所以本文建议对任何平台（包括星桥）都在充值完成后自己退出所有会话。
+本仓库由 [星桥订阅（xingqiaosub.com）](https://xingqiaosub.com/support/security?utm_source=github&utm_medium=readme&utm_campaign=guide_repo) 维护。星桥的 ChatGPT 订单使用 Session，Claude 订单使用 Claude Session Key，都在付款前由你提交并校验。星桥的公开说明是：Session 用于核对订阅和办理本次订单；自动充值所需凭证会限时加密保存，订单记录和网站日志均不写入凭证明文；不会用它修改密码、邮箱或登录方式，也不查看聊天记录。以上是平台自述，你无法从外部核实，所以本文建议对任何平台（包括星桥）都在开通完成后自己让凭证失效。

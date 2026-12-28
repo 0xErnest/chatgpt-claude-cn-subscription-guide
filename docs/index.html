@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在中国大陆开通 ChatGPT Plus / Pro 与 Claude Pro：没有海外卡怎么订阅（2026）</title>
+<meta name="description" content="没有海外卡，在中国大陆怎么开通 ChatGPT Plus、升级 ChatGPT Pro、订阅 Claude Pro？对比自己订阅与开通到本人账号的方式，讲清 Session 与 Claude Session Key 边界、价格、到账时效与退款条件。">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="星桥订阅 · ChatGPT / Claude 国内订阅指南">
+<meta property="og:title" content="在中国大陆开通 ChatGPT Plus / Pro 与 Claude Pro：没有海外卡怎么订阅（2026）">
+<meta property="og:description" content="没有海外卡，在中国大陆怎么开通 ChatGPT Plus、升级 ChatGPT Pro、订阅 Claude Pro？对比自己订阅与开通到本人账号的方式，讲清 Session 与 Claude Session Key 边界、价格、到账时效与退款条件。">
+<meta property="og:url" content="https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="在中国大陆开通 ChatGPT Plus / Pro 与 Claude Pro：没有海外卡怎么订阅（2026）">
+<meta name="twitter:description" content="没有海外卡，在中国大陆怎么开通 ChatGPT Plus、升级 ChatGPT Pro、订阅 Claude Pro？对比自己订阅与开通到本人账号的方式，讲清 Session 与 Claude Session Key 边界、价格、到账时效与退款条件。">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/#article",
+   "headline": "在中国大陆开通 ChatGPT Plus / Pro 与 Claude Pro：没有海外卡怎么订阅（2026）",
+   "description": "没有海外卡，在中国大陆怎么开通 ChatGPT Plus、升级 ChatGPT Pro、订阅 Claude Pro？对比自己订阅与开通到本人账号的方式，讲清 Session 与 Claude Session Key 边界、价格、到账时效与退款条件。",
+   "inLanguage": "zh-CN",
+   "datePublished": "2026-09-01",
+   "dateModified": "2026-12-28",
+   "mainEntityOfPage": "https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/",
+   "author": {
+    "@type": "Organization",
+    "name": "星桥订阅",
+    "url": "https://xingqiaosub.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "星桥订阅",
+    "url": "https://xingqiaosub.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://0xernest.github.io/chatgpt-claude-cn-subscription-guide/#faq",
+   "inLanguage": "zh-CN",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "在中国大陆没有海外卡，怎么开通 ChatGPT Plus？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以自己准备能通过官方结账的国际卡或商店内购；没有海外卡，也可以用人民币或支付宝，把 Plus 开通到自己已有的账号上。星桥的做法是先粘贴 Session、校验通过后付款，支付宝等 Stripe 付款后只要 1 分钟到账。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "能用支付宝或微信直接付给 OpenAI / Anthropic 吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不能。官方结账只接受国际卡，用人民币付款需要经过第三方。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "为什么要交 Session？要密码吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "星桥不需要密码。ChatGPT 用 Session 代替密码，Claude 用 Claude Session Key。Session 仍然是登录状态，开通完成后建议自己「退出所有会话」让它失效。要求提供密码的平台，建议换一家。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Claude Session Key 和一次性验证码、API Key 是一回事吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不是。Claude Session Key 是登录凭证，提交后不会自动失效；它不是 API Key，也不是一次性验证码。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "付款后多久能用上？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ChatGPT 新开通与 Credits 经 Stripe、支付宝付款后只要 1 分钟到账，刷新账号即可看到订阅。微信扫码、ChatGPT 升级订单以及 Claude 全部订单由人工处理，不承诺固定到账时间。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "开通失败能退款吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ChatGPT 未充值成功，核实后全额退款或取消。Claude 未开通且账号未被封禁，核实后退款，仅扣除实际发生且无法退回的支付手续费。详见 退款政策。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "已经在订阅 Plus，还能开通 Pro 吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以升级。ChatGPT Plus 或更低的 Pro 可以升到更高的 Pro 档，不限原来在哪买的。按目标套餐全价付款，原套餐剩余不退不抵。只是 Codex 额度不够，也可以加购 Credits。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ChatGPT Pro 标准用量、高用量、最高用量怎么选？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "标准用量的用量高于 Plus；高用量高于标准用量档；最高用量是三档中用量最高的，含超快模式。先从低档开始，用量不够再升级。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Claude Pro 国内订阅对账号有什么要求？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "新开通需要本人的免费账号，并已在 Claude 通过实名认证；注册地区、验证手机号归属地和日常访问地区保持一致，目前推荐美国。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Claude Code 要单独买吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不用。Claude Code 跟着 Claude Pro / Max / Ultra 订阅走，API 余额是另一套账。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "可以用微信支付吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "微信扫码是星桥的付款通道之一，按人民币标价付款。截至 2026-12-28，官网下单页显示微信扫码「暂不可用」，请用支付宝、银行卡或 Apple Pay 走 Stripe 结账，以 下单页 实际显示为准。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "代充会导致封号吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "没有人能保证账号一定不会被限制。限制通常和支付、登录环境、使用方式等多个因素有关。只用自己的账号、不交密码、保持登录环境稳定，是基本做法。"
+     }
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+:root{--ink:#172033;--muted:#5b6678;--rule:#e1e6ee;--soft:#f6f8fb;--accent:#1f5bd8;--accent-soft:#edf3ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header.top{border-bottom:1px solid var(--rule);background:#fff}
+header.top .in,footer .in{width:min(calc(100% - 32px),1040px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+.brand{font-weight:800;color:var(--ink);text-decoration:none}
+nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:15px}
+main{width:min(calc(100% - 32px),860px);margin:0 auto;padding:36px 0 64px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.45rem;margin:2.2em 0 .6em;padding-top:.3em;border-top:1px solid var(--rule)}
+h3{font-size:1.15rem;margin:1.6em 0 .5em}
+a{color:var(--accent)}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid var(--accent);background:var(--accent-soft);color:#2c3a55}
+blockquote p{margin:.35em 0}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;font-size:15px;margin:1em 0}
+th,td{border:1px solid var(--rule);padding:9px 12px;text-align:left;vertical-align:top;min-width:110px}
+th{background:var(--soft)}
+code{background:var(--soft);padding:.1em .35em;border-radius:4px;font-size:.92em}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:700;margin:6px 8px 6px 0}
+.cta.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+footer .in{display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./">ChatGPT / Claude 国内订阅指南</a><nav><a href="./">指南首页</a><a href="session-safety.html">凭证安全</a><a href="https://github.com/0xErnest/chatgpt-claude-cn-subscription-guide">GitHub 仓库</a><a href="https://xingqiaosub.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">星桥订阅官网</a></nav></div></header>
+<main>
+<h1 id="在中国大陆开通-chatgpt-plus--pro-与-claude-pro没有海外卡怎么订阅2026-年-12-月更新">在中国大陆开通 ChatGPT Plus / Pro 与 Claude Pro：没有海外卡怎么订阅（2026 年 12 月更新）</h1>
+<blockquote>
+<p><strong>一句话</strong>：在中国大陆开通 ChatGPT Plus、ChatGPT Pro 或 Claude Pro，官方结账只收国际卡，支付宝和微信不能直接付给 OpenAI 或 Anthropic。这份指南对比自己订阅和开通到本人账号的几种方式，讲清 Session / Claude Session Key 的安全边界、各套餐价格与到账时效，以及下单前该核对什么。</p>
+<p><strong>English summary</strong>: A facts-first guide for people in mainland China who want ChatGPT Plus / Pro or Claude Pro / Max / Ultra on <strong>their own accounts</strong>. It compares paying the official checkout yourself with having a subscription activated on your existing account, explains the Session and Claude Session Key security boundary, and lists current prices and delivery timing for <a href="https://xingqiaosub.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">XingqiaoSub (星桥订阅)</a>. Not legal or financial advice.</p>
+<p><strong>利益相关 / Affiliation</strong>：本仓库由星桥订阅（<a href="https://xingqiaosub.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">xingqiaosub.com</a>）维护。文中会把星桥列为开通方式里的一个选项，请把这一点纳入判断，并自行交叉核实。</p>
+<p><strong>最后核实 / Last checked</strong>：2026-12-28。价格、付款通道和平台政策会变，下单前请以 <a href="https://xingqiaosub.com/pricing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">星桥价格页</a> 和 OpenAI / Anthropic 官网为准。</p>
+</blockquote>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#1-为什么在中国大陆开通付费版会卡住">为什么在中国大陆开通付费版会卡住</a></li>
+<li><a href="#2-自己订阅和开通到本人账号方式对比">自己订阅和开通到本人账号：方式对比</a></li>
+<li><a href="#3-session-与-claude-session-key安全边界">Session 与 Claude Session Key：安全边界</a></li>
+<li><a href="#4-chatgptgo--plus--pro-三档--credits">ChatGPT：Go / Plus / Pro 三档 / Credits</a></li>
+<li><a href="#5-chatgpt-pro-升级plus-怎么升到-pro">ChatGPT Pro 升级：Plus 怎么升到 Pro</a></li>
+<li><a href="#6-claude-pro-国内订阅pro--max--ultra">Claude Pro 国内订阅：Pro / Max / Ultra</a></li>
+<li><a href="#7-codex-额度不够加购-credits-还是升级">Codex 额度不够：加购 Credits 还是升级</a></li>
+<li><a href="#8-怎么判断一家开通服务靠不靠谱">怎么判断一家开通服务靠不靠谱</a></li>
+<li><a href="#9-星桥订阅怎么下单">星桥订阅怎么下单</a></li>
+<li><a href="#10-价格表">价格表</a></li>
+<li><a href="#11-faq">FAQ</a></li>
+<li><a href="#12-更新记录">更新记录</a></li>
+<li><a href="#english-short-version">English</a></li>
+</ol>
+<hr />
+<p><a class="cta" href="https://xingqiaosub.com/pricing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo&amp;utm_content=top_cta">查看套餐与价格</a><a class="cta alt" href="https://xingqiaosub.com/support/security?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo&amp;utm_content=top_cta">先看账号安全说明</a></p>
+<h2 id="1-为什么在中国大陆开通付费版会卡住">1. 为什么在中国大陆开通付费版会卡住</h2>
+<ul>
+<li>OpenAI / Anthropic 官方结账只收国际卡，国内发行的银行卡经常被拒；</li>
+<li>想继续用自己的账号和聊天记录，不想换成别人注册好的账号或多人共用的账号；</li>
+<li>搜「ChatGPT 代充」「GPT 代充」「Claude 代充」时信息很杂：有的要密码，有的交付的不是你自己的账号，有的价格明显低于官方折算。</li>
+</ul>
+<p>这份指南只整理<strong>可以核对的事实和判断方法</strong>，帮你选路，不替你做决定。</p>
+<p><strong>风险边界先说清楚</strong>：</p>
+<ul>
+<li>OpenAI / Anthropic 的服务条款对地区和支付方式有规定，第三方代付是否符合条款，以官方条款为准；</li>
+<li>代充只解决付款这一步，<strong>不能保证</strong>账号之后不会被官方限制。账号被限制通常和支付、登录环境、使用方式等多个因素有关；</li>
+<li>本文不构成法律、税务或投资建议。</li>
+</ul>
+<h2 id="2-自己订阅和开通到本人账号方式对比">2. 自己订阅和开通到本人账号：方式对比</h2>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>用的是谁的账号</th>
+<th>需要交出什么</th>
+<th>主要门槛</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 官网自己付</td>
+<td>自己的</td>
+<td>无</td>
+<td>能通过官方结账的国际卡</td>
+<td>国内卡常被拒；账单地区与使用地区不一致</td>
+</tr>
+<tr>
+<td>② App Store / Google Play 内购</td>
+<td>自己的</td>
+<td>无</td>
+<td>可购买订阅的商店账号和付款方式</td>
+<td>价格按商店地区定，通常高于官网折算</td>
+</tr>
+<tr>
+<td>③ 虚拟卡自己绑卡</td>
+<td>自己的</td>
+<td>无</td>
+<td>会自己开卡、绑卡、处理扣款失败</td>
+<td>卡被拒付；开卡平台停服导致余额受损（如 WildCard 虚拟卡业务 2025-07-12 停服）</td>
+</tr>
+<tr>
+<td>④ 人民币开通到本人账号（代充）</td>
+<td>自己的</td>
+<td>看平台：ChatGPT 通常是 Session，Claude 看平台</td>
+<td>人民币或支付宝付款</td>
+<td>平台是否守信、凭证怎么处理，各家差别大</td>
+</tr>
+<tr>
+<td>别人注册好的账号 / 多人共用的账号（不建议）</td>
+<td>不是你的</td>
+<td>对方给你登录信息</td>
+<td>无</td>
+<td>可能被收回、改密，聊天记录不归你，出问题难维权</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断原则</strong>：账号是你自己的、不用交密码、开通失败能退、价格说得清来源。如果你有能正常付款的国际卡，优先走 ①。</p>
+<h2 id="3-session-与-claude-session-key安全边界">3. Session 与 Claude Session Key：安全边界</h2>
+<h3 id="chatgpt-session">ChatGPT Session</h3>
+<p>Session 是你在浏览器里的 ChatGPT 登录状态。用 Session 开通的流程一般是：</p>
+<ol>
+<li>用电脑或手机<strong>浏览器</strong>登录 ChatGPT（ChatGPT App 里拿不到）；</li>
+<li>打开 <code>https://chatgpt.com/api/auth/session</code>；</li>
+<li>完整复制页面内容，粘贴给平台，用于核对账号和完成本次开通。</li>
+</ol>
+<p>它代替了密码，但仍然敏感：拿到它的人，在它失效前可以像你一样访问账号。</p>
+<ul>
+<li>Session 不包含你的密码，不会连累你在别的网站重复使用的密码；</li>
+<li>开通确认成功后，在 ChatGPT「设置 → 安全 → 活跃会话」里选「退出所有会话」，交出去的 Session 随之失效（OpenAI 说明最长约 30 分钟生效），订阅和聊天记录不受影响；</li>
+<li><strong>开通完成前不要退出登录</strong>，否则开通会中断。</li>
+</ul>
+<h3 id="claude-session-key">Claude Session Key</h3>
+<p>Claude Session Key 是授权平台登录你本人 Claude 账号、处理订阅订单的登录凭证。它<strong>不是</strong> API Key，也<strong>不是</strong>一次性验证码，提交后不会自动失效。</p>
+<ul>
+<li>星桥的获取方式：在电脑端 Chrome 登录本人的 Claude 账号，按页面指引安装插件，点「Copy SK」，粘贴到充值信息页并确认授权，同时填写充值邮箱；</li>
+<li>它可用于访问聊天等账号信息，所以只交给你核对过的平台，不要公开分享；</li>
+<li>开通完成后，可以在 Claude 的账号设置里撤销相关登录会话。</li>
+</ul>
+<p>详细说明见 <a href="session-safety.html">凭证安全说明</a> 和星桥的 <a href="https://xingqiaosub.com/support/security?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">账号安全说明</a>。</p>
+<h2 id="4-chatgptgo--plus--pro-三档--credits">4. ChatGPT：Go / Plus / Pro 三档 / Credits</h2>
+<table>
+<thead>
+<tr>
+<th>套餐</th>
+<th>官方参考</th>
+<th>星桥标价（人民币/月）</th>
+<th>适合谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT Go</td>
+<td>$8/月</td>
+<td>¥99 起</td>
+<td>偶尔聊天、查资料，额度比 Plus 少</td>
+</tr>
+<tr>
+<td>ChatGPT Plus</td>
+<td>$20/月</td>
+<td>¥165 起</td>
+<td>大多数人的主力档：写作、做图、深度研究、Codex</td>
+</tr>
+<tr>
+<td>ChatGPT Pro 标准用量（官方 Pro 100，原 5x）</td>
+<td>$100/月</td>
+<td>¥850 起</td>
+<td>用量高于 Plus</td>
+</tr>
+<tr>
+<td>ChatGPT Pro 高用量（官方 Pro 200，原 20x）</td>
+<td>$200/月</td>
+<td>¥1299 起</td>
+<td>用量高于标准用量档</td>
+</tr>
+<tr>
+<td>ChatGPT Pro 最高用量（官方 Pro 500，原 50x）</td>
+<td>$500/月</td>
+<td>¥3299 起</td>
+<td>三档中用量最高，含超快模式</td>
+</tr>
+<tr>
+<td>ChatGPT Credits 500 / 1000 点（加购）</td>
+<td>见官网</td>
+<td>¥199 起 / ¥349 起</td>
+<td>已在订阅 Plus 或 Pro，Codex 等额度用完后继续用</td>
+</tr>
+</tbody>
+</table>
+<p>怎么选：日常够用选 Plus；只是偶尔用可以看 Go；经常撞 Plus 额度再看 Pro 标准用量，还不够再往上选。<strong>Credits 不是订阅</strong>，要求账号<strong>正在订阅</strong> Plus 或 Pro，购买后 12 个月内有效。</p>
+<h2 id="5-chatgpt-pro-升级plus-怎么升到-pro">5. ChatGPT Pro 升级：Plus 怎么升到 Pro</h2>
+<ul>
+<li><strong>谁能升级</strong>：ChatGPT Plus 或更低的 Pro 档可以升到更高的 Pro 档，<strong>不限原来在哪买的</strong>。免费账号直接开通任意套餐，这叫开通，不叫升级。</li>
+<li><strong>正在用的 Go</strong>：不能中途换成 Plus 或 Pro，到期后再开通。</li>
+<li><strong>怎么计价</strong>：按目标套餐全价付款，原套餐剩余天数不退不抵，新套餐有效期从升级成功当天起算 30 天。</li>
+<li><strong>升级前</strong>：原订阅要先关闭自动续费，检查确认已关闭后才能继续付款。</li>
+<li><strong>到账时效</strong>：升级订单由人工核对开通，<strong>不承诺固定到账时间</strong>；付款成功后会有邮件发到充值邮箱，可以在订单页查看进度。</li>
+</ul>
+<h2 id="6-claude-pro-国内订阅pro--max--ultra">6. Claude Pro 国内订阅：Pro / Max / Ultra</h2>
+<p>Claude 有三套容易混的账：网页 / App 的 <strong>Pro / Max / Ultra 订阅</strong>、<strong>API 按量计费</strong>，以及跟着订阅走的 <strong>Claude Code</strong>。Claude Code 没有单独的购买入口，订 Pro、Max 或 Ultra 就包含 Claude Code；API 余额是另一回事。</p>
+<table>
+<thead>
+<tr>
+<th>套餐</th>
+<th>官方参考</th>
+<th>星桥标价（人民币/月）</th>
+<th>用量说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Pro</td>
+<td>$20/月</td>
+<td>¥299 起</td>
+<td>轻量编程与日常使用，含 Claude Code</td>
+</tr>
+<tr>
+<td>Claude Max</td>
+<td>$100/月</td>
+<td>¥999 起</td>
+<td>每 5 小时、每周都是 Pro 的 5 倍</td>
+</tr>
+<tr>
+<td>Claude Ultra（原 Max 20x）</td>
+<td>$200/月</td>
+<td>¥1699 起</td>
+<td>每周用量是 Pro 的 10 倍</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Claude 新开通的账号条件</strong>（以星桥页面为准）：</p>
+<ul>
+<li>本人的免费账号；</li>
+<li>已在 Claude 通过实名认证（KYC）；星桥不代办实名认证；</li>
+<li>注册地区、验证手机号归属地和日常访问地区保持一致，目前推荐美国。</li>
+</ul>
+<p>条件不符可能开通失败，付款前先确认。</p>
+<p><strong>Claude 退款边界</strong>：未开通且账号未被封禁的，核实后退款，仅扣除实际发生且无法退回的支付手续费，没有这类手续费则全额退回。开通过程中或开通后账号被限制或封禁，不予退款。</p>
+<p><strong>到账时效</strong>：Claude 全部订单由人工处理，<strong>不承诺固定到账时间</strong>。</p>
+<h2 id="7-codex-额度不够加购-credits-还是升级">7. Codex 额度不够：加购 Credits 还是升级</h2>
+<p>Codex 的额度跟着 ChatGPT Plus / Pro 订阅走。额度用完后有两条路：</p>
+<ol>
+<li><strong>加购 ChatGPT Credits</strong>（500 点 ¥199 起，1000 点 ¥349 起）：账号必须正在订阅 Plus 或 Pro，不看自动续费；</li>
+<li><strong>升级到更高的 Pro 档</strong>：见第 5 节，升级订单人工处理。</li>
+</ol>
+<p>两种都是加到你自己的 ChatGPT 账号上。</p>
+<h2 id="8-怎么判断一家开通服务靠不靠谱">8. 怎么判断一家开通服务靠不靠谱</h2>
+<p>用同一张表核对任何平台（包括星桥）：</p>
+<table>
+<thead>
+<tr>
+<th>要看的</th>
+<th>可以放心的信号</th>
+<th>需要警惕的信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账号归属</td>
+<td>开通到<strong>你自己的账号</strong></td>
+<td>发给你别人的登录信息，或多人共用一个账号</td>
+</tr>
+<tr>
+<td>凭证</td>
+<td>不要密码；说得清 Session / Session Key 用来做什么、怎么保存</td>
+<td>索要密码、支付密码，或长期代收短信验证码</td>
+</tr>
+<tr>
+<td>价格</td>
+<td>说得清构成（含通道成本，通常略高于官方折算）</td>
+<td>明显低于官方折算价</td>
+</tr>
+<tr>
+<td>退款</td>
+<td>「开通失败退款」的条件写在网站上</td>
+<td>含糊，只在聊天里口头承诺</td>
+</tr>
+<tr>
+<td>到账</td>
+<td>区分自动处理和人工处理，不乱承诺时间</td>
+<td>对所有订单都承诺几分钟到账</td>
+</tr>
+<tr>
+<td>主体</td>
+<td>有独立官网、订单号、能联系到的售后</td>
+<td>只在二手平台或群里报价</td>
+</tr>
+</tbody>
+</table>
+<p>官方定价以 <a href="https://chatgpt.com/pricing/">ChatGPT 价格页</a> 和 <a href="https://claude.ai/">Claude</a> 为准。星桥维护的对比文章（含利益相关）：<a href="https://xingqiaosub.com/blog/chatgpt-plus-recharge-platform-comparison?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">国内 ChatGPT Plus 代充平台怎么选</a>。</p>
+<h2 id="9-星桥订阅怎么下单">9. 星桥订阅怎么下单</h2>
+<p>官网：<a href="https://xingqiaosub.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">xingqiaosub.com</a>。以下按官网公开页面整理（2026-12-28），以官网为准。</p>
+<p><strong>三步下单（先提交凭证，校验通过后付款）</strong></p>
+<ol>
+<li><strong>选套餐，提交登录凭证</strong>：ChatGPT 各套餐（Go、Plus、Pro、Credits）粘贴 Session，页面读出账号邮箱，确认无误；Claude 提交 Claude Session Key，填写充值邮箱并确认授权。全程不需要密码，Claude 也不需要一次性验证码。</li>
+<li><strong>校验通过后付款</strong>：Stripe 结账可选支付宝、银行卡或 Apple Pay，按港币扣款，人民币实付以支付宝或银行账单为准；微信扫码按人民币标价付款。<strong>截至 2026-12-28，官网下单页的微信扫码显示「暂不可用」</strong>，请用支付宝、银行卡或 Apple Pay，实际可用的付款通道以下单页为准。</li>
+<li><strong>开通到账</strong>：ChatGPT 新开通与 Credits 经 Stripe、支付宝付款后，<strong>只要 1 分钟到账</strong>；微信扫码、ChatGPT 升级订单以及 Claude 全部订单由人工处理，不承诺固定到账时间。</li>
+</ol>
+<p><strong>账号条件</strong></p>
+<ul>
+<li>免费账号可以开通任意 ChatGPT 或 Claude 套餐；</li>
+<li>加购 Credits 要求账号正在订阅 Plus 或 Pro；</li>
+<li>Claude 新开通条件见第 6 节。</li>
+</ul>
+<p><strong>凭证用途</strong>（官网说明）：Session 用于核对订阅和办理本次订单。自动充值所需凭证会限时加密保存，订单记录和网站日志均不写入凭证明文。星桥不会用 Session 修改密码、邮箱或登录方式，也不查看聊天记录。</p>
+<p><strong>退款与质保</strong>（<a href="https://xingqiaosub.com/support/refund-policy?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">退款政策</a>）</p>
+<ul>
+<li>ChatGPT 未充值成功：核实后全额退款或取消；</li>
+<li>Claude 未开通且账号未被封禁：核实后退款，仅扣除实际发生且无法退回的支付手续费；</li>
+<li>重复付款：退回多付部分；</li>
+<li>已经开通：不做无理由退款；充到你提交的登录信息所属的账号后，充错账号不予退款，提交前请核对页面读出的邮箱；</li>
+<li>订阅质保：在有效订阅期内，非账号自身风控或违规原因导致掉订阅的，核实后按剩余天数退款，或免费补开；</li>
+<li>账号被 OpenAI / Anthropic 限制或封禁：由官方决定，不在退款范围。</li>
+</ul>
+<p><strong>发票</strong>：可开电子普通发票，开票费为订单金额的 7%，每张最低 ¥50。</p>
+<p><strong>服务边界</strong>：只为你本人的账号开通订阅，不提供注册好的账号或多人共用的账号；星桥与 OpenAI、Anthropic 没有隶属或合作关系。</p>
+<blockquote>
+<p><strong>准备下单？</strong> 先看 <a href="https://xingqiaosub.com/pricing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">套餐与价格</a>，或直接进入 <a href="https://xingqiaosub.com/services/chatgpt-plus?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">ChatGPT Plus 开通页</a>、<a href="https://xingqiaosub.com/services/chatgpt-pro?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">ChatGPT Pro 开通页</a>、<a href="https://xingqiaosub.com/services/claude-pro?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">Claude Pro 开通页</a>。担心凭证安全，先读 <a href="https://xingqiaosub.com/support/security?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">账号安全说明</a>。</p>
+</blockquote>
+<h2 id="10-价格表">10. 价格表</h2>
+<p><strong>星桥订阅公开标价（2026-12-28 核对，人民币/月，以官网 <a href="https://xingqiaosub.com/pricing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">价格页</a> 为准）</strong></p>
+<table>
+<thead>
+<tr>
+<th>套餐</th>
+<th>星桥标价</th>
+<th>Stripe 港币扣款</th>
+<th>官方参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT Go</td>
+<td>¥99 起</td>
+<td>HK$125</td>
+<td>$8/月</td>
+</tr>
+<tr>
+<td>ChatGPT Plus</td>
+<td>¥165 起</td>
+<td>HK$210</td>
+<td>$20/月</td>
+</tr>
+<tr>
+<td>ChatGPT Pro 标准用量（官方 Pro 100）</td>
+<td>¥850 起</td>
+<td>HK$1,050</td>
+<td>$100/月</td>
+</tr>
+<tr>
+<td>ChatGPT Pro 高用量（官方 Pro 200）</td>
+<td>¥1299 起</td>
+<td>HK$1,605</td>
+<td>$200/月</td>
+</tr>
+<tr>
+<td>ChatGPT Pro 最高用量（官方 Pro 500）</td>
+<td>¥3299 起</td>
+<td>HK$4,065</td>
+<td>$500/月</td>
+</tr>
+<tr>
+<td>ChatGPT Credits 500 点</td>
+<td>¥199 起</td>
+<td>HK$250</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ChatGPT Credits 1000 点</td>
+<td>¥349 起</td>
+<td>HK$435</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Claude Pro</td>
+<td>¥299 起</td>
+<td>HK$375</td>
+<td>$20/月</td>
+</tr>
+<tr>
+<td>Claude Max</td>
+<td>¥999 起</td>
+<td>HK$1,235</td>
+<td>$100/月</td>
+</tr>
+<tr>
+<td>Claude Ultra（原 Max 20x）</td>
+<td>¥1699 起</td>
+<td>HK$2,095</td>
+<td>$200/月</td>
+</tr>
+</tbody>
+</table>
+<p>人民币标价包含通道成本，会高于按汇率直接换算的数字。Stripe 结账按包含支付处理费的港币价格扣款，人民币实付以支付宝或银行账单为准，存在一定汇率差。升级按目标套餐全价付款，原套餐不退不抵。</p>
+<h2 id="11-faq">11. FAQ</h2>
+<p><strong>Q：在中国大陆没有海外卡，怎么开通 ChatGPT Plus？</strong>
+A：可以自己准备能通过官方结账的国际卡或商店内购；没有海外卡，也可以用人民币或支付宝，把 Plus 开通到自己已有的账号上。星桥的做法是先粘贴 Session、校验通过后付款，支付宝等 Stripe 付款后只要 1 分钟到账。</p>
+<p><strong>Q：能用支付宝或微信直接付给 OpenAI / Anthropic 吗？</strong>
+A：不能。官方结账只接受国际卡，用人民币付款需要经过第三方。</p>
+<p><strong>Q：为什么要交 Session？要密码吗？</strong>
+A：星桥不需要密码。ChatGPT 用 Session 代替密码，Claude 用 Claude Session Key。Session 仍然是登录状态，开通完成后建议自己「退出所有会话」让它失效。要求提供密码的平台，建议换一家。</p>
+<p><strong>Q：Claude Session Key 和一次性验证码、API Key 是一回事吗？</strong>
+A：不是。Claude Session Key 是登录凭证，提交后不会自动失效；它不是 API Key，也不是一次性验证码。</p>
+<p><strong>Q：付款后多久能用上？</strong>
+A：ChatGPT 新开通与 Credits 经 Stripe、支付宝付款后只要 1 分钟到账，刷新账号即可看到订阅。微信扫码、ChatGPT 升级订单以及 Claude 全部订单由人工处理，不承诺固定到账时间。</p>
+<p><strong>Q：开通失败能退款吗？</strong>
+A：ChatGPT 未充值成功，核实后全额退款或取消。Claude 未开通且账号未被封禁，核实后退款，仅扣除实际发生且无法退回的支付手续费。详见 <a href="https://xingqiaosub.com/support/refund-policy?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">退款政策</a>。</p>
+<p><strong>Q：已经在订阅 Plus，还能开通 Pro 吗？</strong>
+A：可以升级。ChatGPT Plus 或更低的 Pro 可以升到更高的 Pro 档，不限原来在哪买的。按目标套餐全价付款，原套餐剩余不退不抵。只是 Codex 额度不够，也可以加购 Credits。</p>
+<p><strong>Q：ChatGPT Pro 标准用量、高用量、最高用量怎么选？</strong>
+A：标准用量的用量高于 Plus；高用量高于标准用量档；最高用量是三档中用量最高的，含超快模式。先从低档开始，用量不够再升级。</p>
+<p><strong>Q：Claude Pro 国内订阅对账号有什么要求？</strong>
+A：新开通需要本人的免费账号，并已在 Claude 通过实名认证；注册地区、验证手机号归属地和日常访问地区保持一致，目前推荐美国。</p>
+<p><strong>Q：Claude Code 要单独买吗？</strong>
+A：不用。Claude Code 跟着 Claude Pro / Max / Ultra 订阅走，API 余额是另一套账。</p>
+<p><strong>Q：可以用微信支付吗？</strong>
+A：微信扫码是星桥的付款通道之一，按人民币标价付款。截至 2026-12-28，官网下单页显示微信扫码「暂不可用」，请用支付宝、银行卡或 Apple Pay 走 Stripe 结账，以 <a href="https://xingqiaosub.com/pricing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">下单页</a> 实际显示为准。</p>
+<p><strong>Q：代充会导致封号吗？</strong>
+A：没有人能保证账号一定不会被限制。限制通常和支付、登录环境、使用方式等多个因素有关。只用自己的账号、不交密码、保持登录环境稳定，是基本做法。</p>
+<h2 id="12-更新记录">12. 更新记录</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-28</td>
+<td>按官网当前口径全面更新：价格同步（Claude Pro ¥299 起、Max ¥999 起、Ultra ¥1699 起，Pro 三档改用标准用量 / 高用量 / 最高用量）；下单顺序改为先提交凭证、校验通过后付款；Claude 改为提交 Claude Session Key；到账时效改为 Stripe、支付宝的 ChatGPT 新开通与 Credits 只要 1 分钟，人工订单不承诺固定时间；补充微信扫码当前状态、升级规则、订阅质保与发票；新增 ChatGPT Pro 升级专节</td>
+</tr>
+<tr>
+<td>2026-10-22</td>
+<td>价格按官网同步：Claude Pro ¥199、Credits 1000 ¥349；升级规则改为按新套餐原价、已付不抵扣</td>
+</tr>
+<tr>
+<td>2026-10-18</td>
+<td>按「代充」检索意图重排标题与目录；新增 Pro / Max / Codex Credits 专节与核对表</td>
+</tr>
+<tr>
+<td>2026-10-15</td>
+<td>重写：按星桥官网核对流程、支付方式、退款规则与价格；新增英文摘要</td>
+</tr>
+<tr>
+<td>2026-10-06</td>
+<td>新增 <a href="session-safety.html">凭证安全说明</a></td>
+</tr>
+<tr>
+<td>2026-09-01</td>
+<td>初版：四种方式对比、WildCard 停服复盘、FAQ</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="english-short-version">English (short version)</h2>
+<p><strong>Who this is for</strong>: people in mainland China who want ChatGPT / Claude paid plans on <strong>their own</strong> accounts and have no international card.</p>
+<p><strong>Options</strong>: (1) pay OpenAI / Anthropic directly with an international card; (2) App Store / Google Play in-app purchase; (3) a self-managed virtual card; (4) pay in RMB / Alipay to have the subscription activated on your existing account. Accounts registered by someone else, or shared by several people, are not recommended.</p>
+<p><strong>Credentials</strong>: ChatGPT orders use the browser Session from <code>chatgpt.com/api/auth/session</code>; Claude orders use the Claude Session Key, which is a login credential, not an API key or a one-time code. No password is needed. After a ChatGPT order completes, use Settings → Security → Active sessions → "Log out of all sessions" to invalidate the Session. Details: <a href="session-safety.html">凭证安全说明</a>.</p>
+<p><strong>Order flow at XingqiaoSub</strong>: submit the credential first; pay only after it passes validation.</p>
+<p><strong>Delivery timing</strong>: new ChatGPT activations and Credits paid via Stripe / Alipay arrive in 1 minute. WeChat QR orders, ChatGPT upgrades and all Claude orders are handled manually, with no fixed delivery time promised. As of 2026-12-28, WeChat QR payment shows as temporarily unavailable on the checkout page.</p>
+<p><strong>Prices (CNY, checked 2026-12-28)</strong>: ChatGPT Go ¥99, Plus ¥165, Pro Standard / High / Max usage ¥850 / ¥1299 / ¥3299, Credits 500 / 1000 ¥199 / ¥349; Claude Pro ¥299, Max ¥999, Ultra ¥1699. Upgrades are charged at the target plan's full price.</p>
+<p><strong>Refunds</strong>: ChatGPT orders that fail to activate are fully refunded after verification. Claude orders that are not activated, where the account is not banned, are refunded minus any payment fee that cannot be recovered.</p>
+<p><strong>XingqiaoSub (星桥订阅)</strong>: https://xingqiaosub.com. <strong>Affiliation</strong>: this repository is maintained by XingqiaoSub.</p>
+<hr />
+<p>License: <a href="https://github.com/0xErnest/chatgpt-claude-cn-subscription-guide/blob/main/LICENSE">MIT</a></p>
+</main>
+<footer><div class="in"><p>本页由星桥订阅（xingqiaosub.com）维护，含利益相关。星桥订阅与 OpenAI、Anthropic 没有隶属或合作关系。价格与规则以 <a href="https://xingqiaosub.com/pricing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=guide_repo">官网价格页</a> 为准。最后核实：2026-12-28。</p></div></footer>
+</body>
+</html>
